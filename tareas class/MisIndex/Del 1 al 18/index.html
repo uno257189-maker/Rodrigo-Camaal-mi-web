@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Typography & Layout System v2.0</title>
+    <style>
+        /* Importando fuentes de impacto */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Space+Mono&family=Playfair+Display:ital,wght@1,900&display=swap');
+
+        :root {
+            --bg: #f4f4f4;
+            --primary: #000;
+            --accent: #ff3e00; /* Naranja vibrante */
+            --secondary: #2141ff; /* Azul eléctrico */
+            --border: 3px solid #000;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--primary);
+            margin: 0;
+            padding: 40px;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.1;
+        }
+
+        /* Contenedor tipo "Canvas" */
+        .main-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-left: var(--border);
+            padding-left: 20px;
+        }
+
+        /* SECCIONES DE IMPACTO */
+        .hero-text {
+            font-size: clamp(4rem, 10vw, 8rem);
+            text-transform: uppercase;
+            letter-spacing: -4px;
+            margin-bottom: 50px;
+            line-height: 0.85;
+        }
+
+        .outline-text {
+            color: transparent;
+            -webkit-text-stroke: 2px var(--primary);
+        }
+
+        .sub-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--accent);
+            margin: 40px 0;
+            border-bottom: var(--border);
+            display: inline-block;
+        }
+
+        /* SISTEMA DE GRIDS Y BLOQUES */
+        .grid-system {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .box {
+            border: var(--border);
+            padding: 30px;
+            background: #fff;
+            box-shadow: 10px 10px 0px var(--primary);
+        }
+
+        .blue-box {
+            background: var(--secondary);
+            color: #fff;
+            box-shadow: 10px 10px 0px var(--accent);
+        }
+
+        /* TIPOS DE TEXTO */
+        .mono {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            background: #000;
+            color: #fff;
+            padding: 5px 10px;
+        }
+
+        p.description {
+            font-size: 1.5rem;
+            font-weight: 400;
+            line-height: 1.4;
+            max-width: 600px;
+        }
+
+        /* LÍNEAS Y MÁRGENES */
+        .divider {
+            height: 10px;
+            background: var(--primary);
+            margin: 80px 0;
+            position: relative;
+        }
+
+        .divider::after {
+            content: "SECTION 02 / MARGINS";
+            position: absolute;
+            top: 15px;
+            right: 0;
+            font-family: 'Space Mono';
+            font-size: 12px;
+        }
+
+        /* EDITOR DE NOTAS INTEGRADO */
+        #user-notes {
+            width: 100%;
+            height: 200px;
+            background: transparent;
+            border: 2px dashed var(--secondary);
+            font-family: 'Space Mono';
+            font-size: 1.2rem;
+            padding: 20px;
+            box-sizing: border-box;
+            margin-top: 20px;
+            outline: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <span class="mono">Design System v2.0</span>
+        
+        <h1 class="hero-text">
+            Impacto<br>
+            <span class="outline-text">Visual</span><br>
+            Directo.
+        </h1>
+
+        <p class="description">
+            Este es un ejemplo de <b>jerarquía visual</b>. Los textos grandes dominan el espacio, mientras que los bloques de color crean puntos de enfoque asimétricos.
+        </p>
+
+        <h2 class="sub-header">Estilos de Contenido</h2>
+
+        <div class="grid-system">
+            <div class="box">
+                <span class="mono">Bloque A</span>
+                <h3>Título Interno</h3>
+                <p>Aquí puedes ver cómo el margen interno (padding) y el borde grueso generan una sensación de diseño sólido y "brutalista".</p>
+                <textarea id="user-notes" placeholder="Escribe tus notas aquí para probar la fuente mono..."></textarea>
+            </div>
+
+            <div class="box blue-box">
+                <span class="mono" style="background:var(--accent)">Alerta</span>
+                <h3>Contraste Alto</h3>
+                <p>El uso de azul eléctrico con sombras naranja rompe la monotonía del blanco y negro.</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div style="display: flex; gap: 20px; align-items: flex-start;">
+            <div style="writing-mode: vertical-rl; text-transform: uppercase; font-weight: 900; font-size: 2rem; border-left: 2px solid #000; padding: 10px;">
+                Texto Vertical
+            </div>
+            <div>
+                <p style="font-size: 2.5rem; letter-spacing: -2px;">Prueba de espaciado y <i>estilo itálico</i> para resaltar conceptos clave en el diseño.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

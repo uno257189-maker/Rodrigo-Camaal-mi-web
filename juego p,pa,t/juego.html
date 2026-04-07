@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Invernadero Mágico - El Desafío</title>
+    <style>
+        :root {
+            --primario: #2d6a4f;
+            --secundario: #95d5b2;
+            --fondo: #1b4332;
+            --blanco: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--fondo) 0%, #081c15 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: var(--blanco);
+        }
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            max-width: 450px;
+            width: 90%;
+        }
+
+        h1 { color: var(--secundario); margin-bottom: 10px; }
+        p { font-size: 1.1rem; opacity: 0.9; }
+
+        .plant-icon {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        input {
+            width: 100px;
+            padding: 15px;
+            border-radius: 15px;
+            border: none;
+            font-size: 1.5rem;
+            text-align: center;
+            outline: none;
+            background: var(--blanco);
+            color: var(--primario);
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: var(--secundario);
+            color: var(--primario);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: var(--blanco);
+            transform: scale(1.05);
+        }
+
+        #mensaje {
+            margin-top: 20px;
+            font-weight: bold;
+            min-height: 24px;
+        }
+
+        .intentos {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--secundario);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <div class="plant-icon">🌿</div>
+        <h1>Regador Mágico</h1>
+        <p>Adivina el nivel de agua necesario <br><strong>(del 1 al 100)</strong></p>
+        
+        <input type="number" id="numeroUsuario" min="1" max="100" placeholder="00">
+        <br>
+        <button onclick="comprobarAdivinanza()">Regar Planta</button>
+
+        <div id="mensaje"></div>
+        <div class="intentos" id="intentos">Intentos: 0</div>
+    </div>
+
+    <script>
+        const numeroSecreto = Math.floor(Math.random() * 100) + 1;
+        let intentos = 0;
+
+        function comprobarAdivinanza() {
+            const entrada = document.getElementById('numeroUsuario');
+            const mensaje = document.getElementById('mensaje');
+            const contador = document.getElementById('intentos');
+            const valor = parseInt(entrada.value);
+
+            if (isNaN(valor) || valor < 1 || valor > 100) {
+                mensaje.innerText = "⚠️ Por favor, pon un número válido.";
+                return;
+            }
+
+            intentos++;
+            contador.innerText = "Intentos: " + intentos;
+
+            if (valor === numeroSecreto) {
+                mensaje.style.color = "#40f0a0";
+                mensaje.innerHTML = "✨ ¡Felicidades! La planta ha crecido perfecta.";
+                document.querySelector('.plant-icon').innerText = "🌳";
+                entrada.disabled = true;
+            } else if (valor < numeroSecreto) {
+                mensaje.style.color = "#ffcc00";
+                mensaje.innerText = "💧 Muy poca agua... prueba más arriba.";
+            } else {
+                mensaje.style.color = "#ffcc00";
+                mensaje.innerText = "🌊 ¡Demasiada agua! Prueba más abajo.";
+            }
+
+            entrada.value = "";
+            entrada.focus();
+        }
+    </script>
+
+</body>
+</html>
